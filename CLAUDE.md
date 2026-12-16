@@ -55,3 +55,10 @@
 GitHub Pages(`satsukianmiyakojima-dot/satsukian-guide` の `main`)で公開している: https://satsukianmiyakojima-dot.github.io/satsukian-guide/
 
 このパソコンのGit認証は別アカウントのため `git push` は403になる。更新は、オーナーがさつきあんのGitHubアカウントでWebのアップロード画面(`/upload/main`)にファイルをドラッグして反映する運用。
+
+## チャットボット(決まった返事の型)
+
+- 右下の「質問する」ボタン。`index.html` の `CHAT_UI`(画面の文言)・`CHAT_TOPICS`(聞き分けの言葉と答え)・`CHAT_EMERGENCY` / `CHAT_OWNER` / `CHAT_TROUBLE`(緊急・予約やお金・故障の言葉)。
+- `CHAT_TOPICS` の `faq` は `T[言語].faq.items` の番号。よくある質問の順番を変えたら番号も直す。
+- 洗濯・静かな時間・BBQの時間と持ち物・鍵・砂・住所の答えは `CHAT_TOPICS` に直接書いてある。ハウスルールやBBQを直したら、こちらも直す。
+- 入力した内容は送らず保存しない。予約・料金・返金には答えない。外部のAIやサーバーをつなぐときは、事業主に確認する。
