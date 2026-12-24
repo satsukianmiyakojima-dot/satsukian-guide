@@ -233,6 +233,16 @@
   .faq-empty{ text-align:center; padding:28px 10px; color:var(--ink-soft); }
   .faq-empty svg{ width:34px; height:34px; color:var(--line); margin-bottom:10px; }
 
+  .cobox{ margin-bottom:16px; }
+  .cobox .btn.primary{ background:var(--coral-ink); color:var(--surface); width:100%; justify-content:center; padding:15px 18px; font-size:16px; }
+  .cobox .btn[disabled]{ opacity:.5; cursor:default; }
+  .cobox .btn.ghost{ width:100%; justify-content:center; margin-top:10px; }
+  .cobox ul{ margin:0 0 16px; padding-left:1.3em; }
+  .cobox li{ margin:6px 0; }
+  .corooms{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 16px; }
+  .cobox .conote{ margin:12px 0 0; color:var(--ink-soft); font-size:13.5px; }
+  .coerror{ margin:0 0 14px; padding:12px 14px; border-radius:12px; background:var(--gold-bg); }
+  .coerror a{ display:inline-block; margin-top:4px; font-size:18px; font-weight:700; }
   .ctarow{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
   .btn{
     display:inline-flex; align-items:center; gap:8px; border-radius:12px; padding:11px 18px; font-size:14.5px;
@@ -255,7 +265,10 @@
   .consent-item{ display:flex; align-items:flex-start; gap:10px; padding:12px; border:1px solid var(--line); border-radius:12px; }
   .consent-item input{ width:19px; height:19px; flex:none; margin:2px 0 0; accent-color:var(--teal); }
   .consent-item label{ font-size:14.5px; cursor:pointer; }
-  .consent-actions{ margin-top:20px; }
+  .consent-room{ margin-top:20px; }
+  .consent-room .corooms{ margin-bottom:0; }
+  .consent-tell{ margin:16px 0 0; font-size:14px; }
+  .consent-actions{ margin-top:16px; }
   .consent-actions .btn{ width:100%; justify-content:center; }
   .consent-actions .btn:disabled{ cursor:not-allowed; opacity:.45; }
   .consent-note{ margin:12px 0 0; color:var(--ink-soft); font-size:12.5px; text-align:center; }
@@ -480,7 +493,7 @@ ja:{
   a2hs:{title:"ホーム画面に追加すると、次からすぐ開けます",lead:"アイコンをタップするだけで、このガイドを開けます。",ios:"iPhone(Safari)",iosSteps:["Safariでこのページを開きます(QRコードをカメラで読み取ると、Safariで開きます)。","画面の下にある「共有」ボタン(四角から上向きの矢印)をタップします。","メニューを少し上にスクロールして、「ホーム画面に追加」をタップします。","右上の「追加」をタップします。"],android:"Android(Chrome)",androidSteps:["Chromeでこのページを開きます。","右上の「︙」(メニュー)をタップします。","「ホーム画面に追加」(または「アプリをインストール」)をタップします。","「追加」をタップします。"],note:"ホーム画面のアイコンから開いたときに、言語や宿泊期間の入力をもう一度お願いする場合があります。"},
   langName:"日本語",
   photos:{exteriorAlt:"さつきあん宮古島の入口。木の看板と、奥に建物が見えます。", viewAlt:"屋根のシーサー越しに見た、さつきあんの庭とまわりの景色。", viewCaption:"さつきあんからの眺め"},
-  consent:{title:"チェックイン時の確認",lead:"快適で安全なご滞在のため、以下の重要事項をご確認ください。",items:["室内は全面禁煙です。","22時以降は静かにお過ごしください。","ビーチの砂は足洗い場で落としてから入室してください。","ゴミは分別し、指定の場所へ出してください。","緊急時は安全を確保したうえで、119または110へ通報してください。"],agree:"確認してゲストガイドを見る",required:"すべての項目にチェックしてください"},
+  consent:{title:"チェックイン時の確認",lead:"快適で安全なご滞在のため、以下の重要事項をご確認ください。",items:["室内は全面禁煙です。","22時以降は静かにお過ごしください。","ビーチの砂は足洗い場で落としてから入室してください。","ゴミは分別し、指定の場所へ出してください。","緊急時は安全を確保したうえで、119または110へ通報してください。"],agree:"確認してゲストガイドを見る",required:"すべての項目にチェックし、お部屋を選んでください",room:"ご利用のお部屋(2部屋以上のときは、どれか1つ)",notice:"ボタンを押すと、ご確認が済んだことと、お部屋の番号を宿にお知らせします。",roomUnknown:"まだ分からない"},
   roomSelect:"お部屋を選択", roomNone:"未選択",
   guide:{
     intro:"ご家族やご友人との時間を、広々とした空間でごゆっくりお楽しみください。本格BBQ施設とピザ窯があり、雨の日でも屋外の時間を満喫できます。",
@@ -503,7 +516,7 @@ ja:{
       {t:"チェックイン・チェックアウト", li:["チェックインは15:00以降、チェックアウトは10:00までです。","時間を変更する場合は、事前にご相談ください。","チェックアウト時間を過ぎた場合、1時間につき1,000円の延長料金が発生します。"]},
       {t:"禁煙", li:["室内は全面禁煙です。"]},
       {t:"騒音・マナー", li:["22時以降は静かにお過ごしください。","大音量でのテレビ・音楽・パーティーは禁止です。","他の宿泊者および近隣住民の迷惑になる行為は禁止です。","建物の構造上、足音が響きやすいのでお気を付けください。"]},
-      {t:"ご滞在中", li:["ビーチの砂は所定の足洗い場で落としてから入室してください。","使用した調理器具や皿等は洗浄してください(蟻等の虫が発生します)。","家具等を移動した場合、チェックアウト時には元の位置にお戻しください。","チェックアウト時の手続きはございません。お忘れ物がないようにご出発ください。","チェックアウト時は施錠せず、鍵は所定の位置にお戻しください。","敷地内のコインランドリーは24時間、ご利用いただけます。洗濯400円/乾燥100円(10分)。","バーベキュー器材やアウトドア用品は敷地内に限り、貸出可能です。","Wi-Fiの接続については「Wi-Fi」ページをご覧ください。"]},
+      {t:"ご滞在中", li:["ビーチの砂は所定の足洗い場で落としてから入室してください。","使用した調理器具や皿等は洗浄してください(蟻等の虫が発生します)。","家具等を移動した場合、チェックアウト時には元の位置にお戻しください。","チェックアウト当日、「ご案内」の一番上にボタンが出ましたら、お部屋を出られるときに押してお知らせください。お忘れ物がないようにご出発ください。","チェックアウト時は施錠せず、鍵は所定の位置にお戻しください。","敷地内のコインランドリーは24時間、ご利用いただけます。洗濯400円/乾燥100円(10分)。","バーベキュー器材やアウトドア用品は敷地内に限り、貸出可能です。","Wi-Fiの接続については「Wi-Fi」ページをご覧ください。"]},
       {t:"ゴミの分別・処理", li:["ペットボトルのラベルとキャップは燃えるゴミです。","指定のゴミ袋をご利用ください。","ゴミは室内に置かず、敷地内のゴミ一時置き場に出してください。"]},
       {t:"設備・備品の利用", li:["設備・備品は大切にお使いください。破損や紛失があった場合は実費を請求することがあります。","退室時にはエアコン・照明を消し、窓とドアを閉めてください。"]},
       {t:"ペット", li:["ペットの同伴はご遠慮ください。"]},
@@ -550,7 +563,7 @@ en:{
   a2hs:{title:"Add this guide to your home screen to open it quickly",lead:"Then you can open the guide with one tap on the icon.",ios:"iPhone (Safari)",iosSteps:["Open this page in Safari (if you scanned the QR code with the camera, it opens in Safari).","Tap the Share button at the bottom of the screen (a square with an arrow pointing up).","Scroll the menu up a little and tap “Add to Home Screen”.","Tap “Add” at the top right."],android:"Android (Chrome)",androidSteps:["Open this page in Chrome.","Tap the ⋮ menu at the top right.","Tap “Add to Home screen” (or “Install app”).","Tap “Add”."],note:"When you open the guide from the home screen icon, you may be asked to choose your language and enter your stay dates again."},
   langName:"English",
   photos:{exteriorAlt:"The entrance of Satsukian Miyakojima, with its wooden sign and the building behind it.", viewAlt:"Satsukian's garden and the surrounding countryside, seen past the shisa on the roof.", viewCaption:"The view from Satsukian"},
-  consent:{title:"Check-in confirmation",lead:"Please review these important points for a comfortable and safe stay.",items:["Smoking is not permitted indoors.","Please keep quiet after 10:00 PM.","Please rinse beach sand off at the foot-washing area before entering.","Please sort your trash and take it to the designated area.","In an emergency, secure your safety first, then call 119 or 110."],agree:"I understand and open the guest guide",required:"Please check every item first"},
+  consent:{title:"Check-in confirmation",lead:"Please review these important points for a comfortable and safe stay.",items:["Smoking is not permitted indoors.","Please keep quiet after 10:00 PM.","Please rinse beach sand off at the foot-washing area before entering.","Please sort your trash and take it to the designated area.","In an emergency, secure your safety first, then call 119 or 110."],agree:"I understand and open the guest guide",required:"Please check every item and choose your room",room:"Your room (if you have more than one, choose any one)",notice:"When you tap the button, we are notified that you have confirmed these points, along with your room number.",roomUnknown:"Not sure yet"},
   roomSelect:"Select your room", roomNone:"Not selected",
   guide:{
     intro:"Slow down with family and friends across our spacious grounds. With a full BBQ area and a pizza oven on site, you can enjoy the outdoors even on a rainy day.",
@@ -573,7 +586,7 @@ en:{
       {t:"Check-in / Check-out", li:["Check-in from 3:00 PM, check-out by 10:00 AM.","Please contact us in advance to change these times.","A late fee of ¥1,000 per hour applies after 10:00 AM."]},
       {t:"No smoking", li:["Smoking is not permitted indoors."]},
       {t:"Noise & courtesy", li:["Please keep quiet after 10:00 PM.","Loud TV, music or parties are not allowed.","Please do not disturb other guests or neighbours.","Due to the building's structure, footsteps carry easily — please walk quietly."]},
-      {t:"During your stay", li:["Please rinse sand off at the designated foot-washing area before entering.","Please wash any cookware and dishes you use (to avoid ants and insects).","If you move furniture, please return it to its original place at check-out.","There is no check-out procedure. Please make sure you have all your belongings before you leave.","Please do not lock up at check-out — return the key to its designated spot.","The on-site coin laundry is available 24 hours a day (wash ¥400 / dry ¥100 per 10 min).","BBQ equipment and outdoor gear can be borrowed for use on the grounds only.","See the Wi-Fi page for connection details."]},
+      {t:"During your stay", li:["Please rinse sand off at the designated foot-washing area before entering.","Please wash any cookware and dishes you use (to avoid ants and insects).","If you move furniture, please return it to its original place at check-out.","On your check-out day, if a button appears at the top of the Guide page, please tap it to let us know when you leave. Please make sure you have all your belongings before you leave.","Please do not lock up at check-out — return the key to its designated spot.","The on-site coin laundry is available 24 hours a day (wash ¥400 / dry ¥100 per 10 min).","BBQ equipment and outdoor gear can be borrowed for use on the grounds only.","See the Wi-Fi page for connection details."]},
       {t:"Sorting & disposing of trash", li:["PET bottle labels and caps are burnable trash.","Please use the designated trash bags.","Do not leave trash indoors — take it to the on-site trash area."]},
       {t:"Facilities & equipment", li:["Please treat the facilities and equipment with care. Damage or loss may be charged at cost.","Please turn off the A/C and lights, and close windows and doors when you go out."]},
       {t:"Pets", li:["We're sorry, but pets are not allowed."]},
@@ -620,7 +633,7 @@ zh:{
   a2hs:{title:"加到主畫面，下次一點就能開啟",lead:"只要點一下圖示，就能開啟本指南。",ios:"iPhone(Safari)",iosSteps:["用 Safari 開啟此頁面(用相機掃描 QR Code 時，會以 Safari 開啟)。","點選畫面下方的「分享」按鈕(方形加向上箭頭)。","將選單稍微往上捲動，點選「加入主畫面」。","點選右上角的「新增」。"],android:"Android(Chrome)",androidSteps:["用 Chrome 開啟此頁面。","點選右上角的「⋮」選單。","點選「新增至主畫面」(或「安裝應用程式」)。","點選「新增」。"],note:"從主畫面圖示開啟時，可能需要再次選擇語言並輸入住宿期間。"},
   langName:"繁體中文",
   photos:{exteriorAlt:"「さつきあん」宮古島的入口，可看到木製招牌與後方的建築。", viewAlt:"從屋頂風獅爺的後方眺望「さつきあん」的庭院與周邊景色。", viewCaption:"從「さつきあん」眺望的景色"},
-  consent:{title:"入住前確認",lead:"為了讓您舒適又安全地住宿，請確認以下重要事項。",items:["室內全面禁菸。","晚上22時後請保持安靜。","進入室內前，請先在洗腳處沖洗海灘沙子。","請將垃圾分類並拿到指定地點。","遇到緊急狀況時，請先確保安全，再撥打119或110。"],agree:"確認並查看住客指南",required:"請先勾選所有項目"},
+  consent:{title:"入住前確認",lead:"為了讓您舒適又安全地住宿，請確認以下重要事項。",items:["室內全面禁菸。","晚上22時後請保持安靜。","進入室內前，請先在洗腳處沖洗海灘沙子。","請將垃圾分類並拿到指定地點。","遇到緊急狀況時，請先確保安全，再撥打119或110。"],agree:"確認並查看住客指南",required:"請勾選所有項目並選擇房間",room:"您的房間(若有2間以上，請任選1間)",notice:"按下按鈕後，系統會將「已確認」及您的房號通知我們。",roomUnknown:"還不確定"},
   roomSelect:"選擇您的房間", roomNone:"尚未選擇",
   guide:{
     intro:"在寬廣的庭院裡，與家人朋友悠閒度過美好時光。園內設有專業烤肉設施與披薩窯，即使下雨也能盡情享受戶外樂趣。",
@@ -643,7 +656,7 @@ zh:{
       {t:"入住與退房", li:["入住時間為15:00以後，退房時間為10:00前。","如需變更時間，請提前與我們聯絡。","逾退房時間，每小時將加收1,000日圓的延長費用。"]},
       {t:"禁菸", li:["室內全面禁菸。"]},
       {t:"音量與禮儀", li:["晚上22時後請保持安靜。","禁止大音量播放電視、音樂或舉辦派對。","請勿做出影響其他房客及鄰居的行為。","由於建築結構的關係，腳步聲容易傳開，請多加留意。"]},
-      {t:"住宿期間", li:["進入室內前，請先在指定洗腳處沖洗沙灘上的沙子。","使用過的餐具與烹飪器具請自行清洗(以免招來螞蟻等蟲類)。","若有移動家具，請於退房時歸回原位。","退房時無需辦理任何手續，出發前請確認沒有遺留物品。","退房時請勿上鎖，鑰匙請歸還至指定位置。","園內投幣式洗衣機24小時皆可使用(洗衣400日圓/烘乾100日圓・10分鐘)。","烤肉器材與戶外用品僅限於園區內使用，可供租借。","Wi-Fi連線方式請參閱「Wi-Fi」頁面。"]},
+      {t:"住宿期間", li:["進入室內前，請先在指定洗腳處沖洗沙灘上的沙子。","使用過的餐具與烹飪器具請自行清洗(以免招來螞蟻等蟲類)。","若有移動家具，請於退房時歸回原位。","退房當天，若「導覽」頁面最上方出現按鈕，離開時請按下通知我們。出發前請確認沒有遺留物品。","退房時請勿上鎖，鑰匙請歸還至指定位置。","園內投幣式洗衣機24小時皆可使用(洗衣400日圓/烘乾100日圓・10分鐘)。","烤肉器材與戶外用品僅限於園區內使用，可供租借。","Wi-Fi連線方式請參閱「Wi-Fi」頁面。"]},
       {t:"垃圾分類與處理", li:["寶特瓶的標籤與瓶蓋屬於可燃垃圾。","請使用指定垃圾袋。","請勿將垃圾放置室內，請拿到園區內的垃圾暫放處。"]},
       {t:"設施與備品使用", li:["請愛惜使用各項設施與備品，若有損壞或遺失，將可能酌收實際費用。","外出時請關閉空調、電燈，並關好門窗。"]},
       {t:"寵物", li:["恕不接受攜帶寵物入住。"]},
@@ -690,7 +703,7 @@ ko:{
   a2hs:{title:"홈 화면에 추가하면 다음부터 바로 열 수 있습니다",lead:"아이콘을 누르기만 하면 이 가이드를 열 수 있습니다.",ios:"iPhone(Safari)",iosSteps:["Safari에서 이 페이지를 엽니다(카메라로 QR코드를 스캔하면 Safari로 열립니다).","화면 아래의 「공유」 버튼(네모에 위쪽 화살표)을 누릅니다.","메뉴를 조금 위로 스크롤하여 「홈 화면에 추가」를 누릅니다.","오른쪽 위의 「추가」를 누릅니다."],android:"Android(Chrome)",androidSteps:["Chrome에서 이 페이지를 엽니다.","오른쪽 위의 「⋮」 메뉴를 누릅니다.","「홈 화면에 추가」(또는 「앱 설치」)를 누릅니다.","「추가」를 누릅니다."],note:"홈 화면 아이콘으로 열 때 언어 선택과 숙박 기간 입력을 다시 요청할 수 있습니다."},
   langName:"한국어",
   photos:{exteriorAlt:"사츠키안 미야코지마의 입구. 나무 간판과 뒤쪽의 건물이 보입니다.", viewAlt:"지붕 위 시사 너머로 보이는 사츠키안의 정원과 주변 풍경.", viewCaption:"사츠키안에서 바라본 풍경"},
-  consent:{title:"체크인 확인",lead:"쾌적하고 안전한 숙박을 위해 아래 중요 사항을 확인해 주세요.",items:["실내는 전면 금연입니다.","22시 이후에는 조용히 지내주세요.","실내에 들어오기 전에 지정된 장소에서 해변 모래를 씻어 주세요.","쓰레기를 분리하여 지정된 장소에 내놓아 주세요.","긴급 상황에서는 먼저 안전을 확보한 후 119 또는 110에 신고해 주세요."],agree:"확인하고 게스트 가이드 보기",required:"모든 항목에 체크해 주세요"},
+  consent:{title:"체크인 확인",lead:"쾌적하고 안전한 숙박을 위해 아래 중요 사항을 확인해 주세요.",items:["실내는 전면 금연입니다.","22시 이후에는 조용히 지내주세요.","실내에 들어오기 전에 지정된 장소에서 해변 모래를 씻어 주세요.","쓰레기를 분리하여 지정된 장소에 내놓아 주세요.","긴급 상황에서는 먼저 안전을 확보한 후 119 또는 110에 신고해 주세요."],agree:"확인하고 게스트 가이드 보기",required:"모든 항목에 체크하고 객실을 선택해 주세요",room:"이용하시는 객실(2개 이상인 경우 하나만 선택)",notice:"버튼을 누르면 확인하셨다는 내용과 객실 번호가 숙소에 전달됩니다.",roomUnknown:"아직 모름"},
   roomSelect:"객실 선택", roomNone:"미선택",
   guide:{
     intro:"넓은 부지에서 가족, 친구와 함께 여유로운 시간을 보내세요. 본격적인 바비큐 시설과 피자 화덕이 있어 비 오는 날에도 야외에서의 시간을 즐기실 수 있습니다.",
@@ -713,7 +726,7 @@ ko:{
       {t:"체크인・체크아웃", li:["체크인은 15:00 이후, 체크아웃은 10:00까지입니다.","시간 변경을 원하시면 사전에 문의해 주세요.","체크아웃 시간을 초과할 경우 1시간당 1,000엔의 연장 요금이 발생합니다."]},
       {t:"금연", li:["실내는 전면 금연입니다."]},
       {t:"소음・매너", li:["22시 이후에는 조용히 지내주세요.","큰 소리로 TV・음악을 틀거나 파티를 여는 것은 금지입니다.","다른 투숙객 및 인근 주민에게 폐가 되는 행위는 금지입니다.","건물 구조상 발소리가 울리기 쉬우니 주의해 주세요."]},
-      {t:"숙박 중", li:["해변 모래는 지정된 발 씻는 곳에서 씻어낸 후 실내로 들어와 주세요.","사용한 조리 기구와 그릇 등은 세척해 주세요(개미 등 벌레가 생길 수 있습니다).","가구 등을 옮기신 경우 체크아웃 시 원래 위치로 되돌려 주세요.","체크아웃 시 별도의 절차는 없습니다. 잊으신 물건이 없는지 확인 후 출발해 주세요.","체크아웃 시 문을 잠그지 말고, 열쇠는 지정된 위치에 놓아주세요.","부지 내 코인 세탁기는 24시간 이용하실 수 있습니다. 세탁 400엔/건조 100엔(10분).","바비큐 기구 및 아웃도어 용품은 부지 내에 한해 대여 가능합니다.","Wi-Fi 연결 방법은 Wi-Fi 페이지를 참고해 주세요."]},
+      {t:"숙박 중", li:["해변 모래는 지정된 발 씻는 곳에서 씻어낸 후 실내로 들어와 주세요.","사용한 조리 기구와 그릇 등은 세척해 주세요(개미 등 벌레가 생길 수 있습니다).","가구 등을 옮기신 경우 체크아웃 시 원래 위치로 되돌려 주세요.","체크아웃 당일 「안내」 페이지 맨 위에 버튼이 표시되면 객실을 나가실 때 눌러서 알려 주세요. 잊으신 물건이 없는지 확인 후 출발해 주세요.","체크아웃 시 문을 잠그지 말고, 열쇠는 지정된 위치에 놓아주세요.","부지 내 코인 세탁기는 24시간 이용하실 수 있습니다. 세탁 400엔/건조 100엔(10분).","바비큐 기구 및 아웃도어 용품은 부지 내에 한해 대여 가능합니다.","Wi-Fi 연결 방법은 Wi-Fi 페이지를 참고해 주세요."]},
       {t:"쓰레기 분리・처리", li:["페트병 라벨과 뚜껑은 가연 쓰레기입니다.","지정된 쓰레기봉투를 사용해 주세요.","쓰레기는 실내에 두지 말고 부지 내 쓰레기 임시 보관소에 내놓아 주세요."]},
       {t:"시설・비품 이용", li:["시설과 비품은 소중히 사용해 주세요. 파손이나 분실 시 실비를 청구할 수 있습니다.","외출 시에는 에어컨과 조명을 끄고 창문과 문을 닫아 주세요."]},
       {t:"반려동물", li:["죄송하지만 반려동물 동반은 삼가 주시기 바랍니다."]},
@@ -829,8 +842,9 @@ window.skSetRoom = function(r){ state.room = r; save(); render(); };
 window.skSetQuery = function(v){ state.faqQuery = v; renderContent(); };
 window.skAcceptConsent = function(){
   const checks = Array.from(document.querySelectorAll('[data-action="consentCheck"]'));
-  if(checks.some(check => !check.checked)){ showToast(t().consent.required); return; }
+  if(checks.some(check => !check.checked) || (!state.room && !roomUnknown)){ showToast(t().consent.required); return; }
   state.consentAccepted = true;
+  sendGuideNotice();
   save();
   render();
   window.scrollTo({top:0, behavior:'instant'});
@@ -885,7 +899,7 @@ window.skSubmitStay = function(){
 };
 function updateConsentButton(){
   const button = document.getElementById('consentAcceptButton');
-  if(button) button.disabled = !Array.from(document.querySelectorAll('[data-action="consentCheck"]')).every(check => check.checked);
+  if(button) button.disabled = (!state.room && !roomUnknown) || !Array.from(document.querySelectorAll('[data-action="consentCheck"]')).every(check => check.checked);
 }
 
 // Delegated event handling — attribute handlers like onclick="" can be blocked
@@ -901,6 +915,13 @@ document.addEventListener('click', function(e){
   else if(action === 'toggleMask') skToggleMask(el.dataset.target);
   else if(action === 'copy') skCopy(el.dataset.value);
   else if(action === 'acceptConsent') skAcceptConsent();
+  else if(action === 'consentRoom'){
+    // 画面を作り直すとチェックが消えるので、ボタンの見た目だけを変える
+    roomUnknown = el.dataset.room === 'unknown';
+    state.room = roomUnknown ? null : el.dataset.room; save();
+    document.querySelectorAll('#consentRooms [data-room]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.room === (roomUnknown ? 'unknown' : state.room))));
+    updateConsentButton();
+  }
   else if(action === 'filterShops'){ state.shopFilter = el.dataset.cat; renderContent(); }
   else if(action === 'openCoupon'){ if(stayStatus() === 'active'){ state.coupon = el.dataset.shop; renderCoupon(); } }
   else if(action === 'submitStay') skSubmitStay();
@@ -1253,9 +1274,108 @@ function panelConsent(){
     + '<h2>'+ICON.clipboard+c.title+'</h2>'
     + '<p class="lead">'+c.lead+'</p>'
     + '<div class="consent-list">'+c.items.map((item,i)=>'<div class="consent-item"><input type="checkbox" id="consent-'+i+'" data-action="consentCheck"><label for="consent-'+i+'">'+item+'</label></div>').join('')+'</div>'
+    + '<div class="consent-room" id="consentRooms"><div>'+c.room+'</div><div class="corooms">'+['102','201','202'].map(id=>'<button type="button" class="roombtn" data-action="consentRoom" data-room="'+id+'" aria-pressed="'+(state.room===id)+'">'+t().rooms[id].name+'</button>').join('')+'<button type="button" class="roombtn" data-action="consentRoom" data-room="unknown" aria-pressed="'+(!state.room && roomUnknown)+'">'+c.roomUnknown+'</button></div></div>'
+    + (NOTIFY_URL ? '<p class="consent-tell">'+c.notice+'</p>' : '')
     + '<div class="consent-actions"><button type="button" class="btn primary" id="consentAcceptButton" data-action="acceptConsent" disabled>'+ICON.check+c.agree+'</button></div>'
     + '<p class="consent-note">'+c.required+'</p>'
     + '</div></section>';
+}
+
+/* ---- チェックアウトのお知らせ ----
+   チェックアウト日だけ「ご案内」の一番上に出す。押すと部屋の番号だけを送り、
+   受け取り側(Google Apps Script)がオーナーへメールを送る。NOTIFY_URL が空ならボタンを出さない。
+   同じ送り先を「チェックイン時の確認」のお知らせ(sendGuideNotice)にも使う。 */
+const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbxrzbYX4HJ5QXSdDHlaP0bFnNYcUIXFUZoQyoAlBRRxOI_SDPRdk3dsdWJCw71MmEYP-A/exec';
+const CHECKOUT_UI = {
+  ja:{ title:"チェックアウトのお知らせ", lead:"お部屋を出られるときに、下のボタンでお知らせください。", open:"チェックアウトする",
+    room:"チェックアウトするお部屋(複数選べます)", check:["お忘れ物はありませんか。","鍵は所定の位置に戻しましたか。施錠は不要です。"],
+    send:"チェックアウトを知らせる", sending:"送信しています…", back:"もどる", note:"お部屋の番号だけを送ります。",
+    error:"送信できませんでした。もう一度押すか、お電話でお知らせください。",
+    more:"ほかのお部屋も知らせる", doneTitle:"お知らせを受け付けました", done:"ご宿泊ありがとうございました。お気をつけてお帰りください。" },
+  en:{ title:"Checking out", lead:"When you leave your room, please let us know with the button below.", open:"Check out",
+    room:"Room(s) you are checking out of", check:["Do you have all your belongings?","Is the key back in its designated spot? You don't need to lock up."],
+    send:"Tell the owner we've checked out", sending:"Sending…", back:"Back", note:"Only your room number is sent.",
+    error:"It could not be sent. Please try again or call us.",
+    more:"Check out of another room", doneTitle:"Thank you, we've been notified", done:"Thank you for staying with us. Have a safe trip." },
+  zh:{ title:"退房通知", lead:"離開房間時，請按下方按鈕通知我們。", open:"我要退房",
+    room:"要退房的房間(可複選)", check:["是否有遺留物品？","鑰匙是否已歸還至指定位置？無需上鎖。"],
+    send:"通知已退房", sending:"傳送中…", back:"返回", note:"僅會傳送您的房號。",
+    error:"無法傳送。請再試一次，或來電通知我們。",
+    more:"通知其他房間退房", doneTitle:"已收到您的退房通知", done:"感謝您的入住，祝您一路平安。" },
+  ko:{ title:"체크아웃 알림", lead:"객실을 나가실 때 아래 버튼으로 알려 주세요.", open:"체크아웃하기",
+    room:"체크아웃할 객실(여러 개 선택 가능)", check:["잊으신 물건은 없습니까?","열쇠를 지정된 위치에 두셨습니까? 문은 잠그지 않으셔도 됩니다."],
+    send:"체크아웃 알리기", sending:"보내는 중…", back:"돌아가기", note:"객실 번호만 전송됩니다.",
+    error:"전송하지 못했습니다. 다시 누르시거나 전화로 알려 주세요.",
+    more:"다른 객실도 알리기", doneTitle:"체크아웃 알림을 받았습니다", done:"이용해 주셔서 감사합니다. 조심히 돌아가세요." },
+};
+const CO_ROOMS = ['102','201','202'];
+let roomUnknown = false; // 「チェックイン時の確認」で「まだ分からない」を選んだか
+const checkout = {step:'', rooms:[], done:{day:'', rooms:[]}}; // step: '' / confirm / sending / error
+try{
+  const o = JSON.parse(localStorage.getItem('sk_checkout'));
+  if(o && validIso(o.day) && Array.isArray(o.rooms)) checkout.done = o;
+}catch(e){}
+// 今日すでに知らせた部屋
+function coDoneRooms(){ return checkout.done.day === state.stay.out ? checkout.done.rooms : []; }
+function checkoutHtml(){
+  if(!NOTIFY_URL || stayStatus() !== 'active' || todayJst() !== state.stay.out) return '';
+  const u = CHECKOUT_UI[state.lang];
+  const card = body => '<div class="card cobox" id="coBox" tabindex="-1" role="status">'+body+'</div>';
+  const doneRooms = coDoneRooms();
+  if(!checkout.step && doneRooms.length) return card('<h2>'+ICON.check+u.doneTitle+'</h2><p class="lead" style="margin-bottom:0;">'+doneRooms.map(id=>t().rooms[id].name).join(' / ')+'<br>'+u.done+'</p>'
+    + (doneRooms.length < CO_ROOMS.length ? '<button type="button" class="btn ghost" data-action="coOpen">'+u.more+'</button>' : ''));
+  if(!checkout.step) return card('<h2>'+ICON.clock+u.title+'</h2><p class="lead">'+u.lead+'</p>'
+    + '<button type="button" class="btn primary" data-action="coOpen">'+u.open+'</button>');
+  const busy = checkout.step === 'sending';
+  return card('<h2>'+ICON.clock+u.title+'</h2>'
+    + '<ul>'+u.check.map(c=>'<li>'+c+'</li>').join('')+'</ul>'
+    + '<div>'+u.room+'</div><div class="corooms">'+CO_ROOMS.filter(id => !doneRooms.includes(id)).map(id=>
+        '<button type="button" class="roombtn" data-action="coRoom" data-room="'+id+'" aria-pressed="'+checkout.rooms.includes(id)+'"'+(busy?' disabled':'')+'>'+t().rooms[id].name+'</button>').join('')+'</div>'
+    + (checkout.step === 'error' ? '<div class="coerror">'+u.error+'<br><a class="phone-link" href="tel:'+PHONE_MAIN.replace(/-/g,'')+'">'+PHONE_MAIN+'</a></div>' : '')
+    + '<button type="button" class="btn primary" data-action="coSend"'+(busy || !checkout.rooms.length ? ' disabled' : '')+'>'+(busy ? u.sending : u.send)+'</button>'
+    + (busy ? '' : '<button type="button" class="btn ghost" data-action="coBack">'+u.back+'</button>')
+    + '<p class="conote">'+u.note+'</p>');
+}
+function refreshCheckout(){
+  if(!document.getElementById('coBox')) return;
+  renderContent();
+  const box = document.getElementById('coBox');
+  if(box) box.focus({preventScroll:true});
+}
+async function sendCheckout(){
+  if(checkout.step === 'sending' || !checkout.rooms.length) return;
+  const day = state.stay.out;
+  checkout.step = 'sending'; refreshCheckout();
+  const ctl = new AbortController();
+  const timer = setTimeout(()=> ctl.abort(), 20000);
+  try{
+    // ヘッダーを付けないこと(付けると Apps Script では事前確認の通信が失敗する)
+    const res = await fetch(NOTIFY_URL, {method:'POST', body:JSON.stringify({type:'checkout', rooms:checkout.rooms}), signal:ctl.signal});
+    if(!(await res.json()).ok) throw new Error('not sent');
+    checkout.done = {day:day, rooms:CO_ROOMS.filter(id => coDoneRooms().includes(id) || checkout.rooms.includes(id))}; checkout.step = '';
+    try{ localStorage.setItem('sk_checkout', JSON.stringify(checkout.done)); }catch(e){}
+  }catch(e){ checkout.step = 'error'; }
+  clearTimeout(timer);
+  refreshCheckout();
+}
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const action = el.dataset.action;
+  if(action === 'coOpen'){ checkout.step = 'confirm'; checkout.rooms = state.room && !coDoneRooms().includes(state.room) ? [state.room] : []; refreshCheckout(); }
+  else if(action === 'coBack'){ checkout.step = ''; refreshCheckout(); }
+  else if(action === 'coRoom'){
+    const r = el.dataset.room;
+    checkout.rooms = checkout.rooms.includes(r) ? checkout.rooms.filter(x => x !== r) : checkout.rooms.concat(r);
+    refreshCheckout();
+  }
+  else if(action === 'coSend') sendCheckout();
+});
+
+// 「確認してゲストガイドを見る」を押したときに、部屋の番号だけを知らせる。送れなくてもガイドはそのまま見られる。
+function sendGuideNotice(){
+  if(!NOTIFY_URL) return;
+  fetch(NOTIFY_URL, {method:'POST', body:JSON.stringify({type:'guide', rooms:[state.room || 'unknown']}), keepalive:true}).catch(()=>{});
 }
 
 function a2hsHtml(){
@@ -1269,7 +1389,7 @@ function a2hsHtml(){
 
 function panelGuide(){
   const g = t().guide;
-  return '<section class="panel"><div class="card">'
+  return '<section class="panel">'+checkoutHtml()+'<div class="card">'
     + '<h2>'+ICON.home+g_nav('guide')+'</h2>'
     + '<p class="lead">'+g.intro+'</p>'
     + a2hsHtml()
